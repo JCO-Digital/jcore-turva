@@ -3,7 +3,7 @@
  * Plugin Name:       JCORE Turva
  * Plugin URI:        https://github.com/JCO-Digital/jcore-turva
  * Description:       Security header management - CSP, Permissions Policy, and violation reporting.
- * Version:           1.15.1
+ * Version:           1.15.2
  * Requires at least: 6.7
  * Requires PHP:      8.2
  * Author:            J&Co Digital Oy
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'JCORE_TURVA_VERSION', '1.15.1' );
+define( 'JCORE_TURVA_VERSION', '1.15.2' );
 define( 'JCORE_TURVA_FILE', __FILE__ );
 define( 'JCORE_TURVA_PATH', plugin_dir_path( __FILE__ ) );
 define( 'JCORE_TURVA_URL', plugin_dir_url( __FILE__ ) );

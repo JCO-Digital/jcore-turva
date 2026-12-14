@@ -4,7 +4,7 @@ Tags: security, csp, permissions-policy, headers, reports
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.15.1
+Stable tag: 1.15.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,10 @@ The plugin notices the theme's security module and switches it off, because two 
 Deleting the plugin drops its three tables and removes its options. Deactivating it leaves everything in place.
 
 == Changelog ==
+
+= 1.15.2 (2026-12-14) =
+
+* Maintenance: plugin - mark as tested up to WordPress 7.2
 
 = 1.15.1 (2026-11-02) =
 
