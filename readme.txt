@@ -4,7 +4,7 @@ Tags: security, csp, permissions-policy, headers, reports
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.15.2
+Stable tag: 1.16.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,6 +64,16 @@ The plugin notices the theme's security module and switches it off, because two 
 Deleting the plugin drops its three tables and removes its options. Deactivating it leaves everything in place.
 
 == Changelog ==
+
+= 1.16.0 (2026-12-28) =
+
+* Feature: permissions - add a button to block a browser feature completely
+* Fix: i18n - use example.com in all Finnish and Swedish examples
+* Fix: i18n - complete the Finnish and Swedish translations
+* Fix: i18n - add Finnish and Swedish texts for blocking a feature
+* Fix: permissions - reject or correct sources that would break the Permissions-Policy header
+* Fix: permissions - stop quoted 'self' from invalidating the Permissions-Policy header
+* Fix: sources - keep disabled sources disabled when editing them
 
 = 1.15.2 (2026-12-14) =
 
