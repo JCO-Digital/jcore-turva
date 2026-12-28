@@ -517,3 +517,33 @@ msgstr "Dölj kontouppgifter i inloggningsfel"
 #: build/security.js:1 src/security/components/GeneralTab.js
 msgid "WordPress tells visitors whether a username exists or only the password was wrong. This replaces both messages with a generic one so accounts cannot be enumerated."
 msgstr "WordPress berättar för besökare om ett användarnamn finns eller om bara lösenordet var fel. Detta ersätter båda meddelandena med ett generiskt så att konton inte kan räknas upp."
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Block feature?"
+msgstr "Blockera funktionen?"
+
+#. translators: %s: browser feature name, e.g. camera
+#: build/security.js:1 src/security/components/DirectiveCard.js
+#, php-format
+msgid "Block %s for every origin, including this site? Its current sources will be removed. This cannot be undone."
+msgstr "Blockera %s för alla ursprung, även den här webbplatsen? Dess nuvarande källor tas bort. Detta kan inte ångras."
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Block feature"
+msgstr "Blockera funktionen"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "(empty — feature denied)"
+msgstr "(tom – funktionen blockerad)"
+
+#: includes/rest/class-sources-controller.php
+msgid "Feature names can only contain letters, numbers, hyphens and underscores."
+msgstr "Funktionsnamn får bara innehålla bokstäver, siffror, bindestreck och understreck."
+
+#: includes/rest/class-sources-controller.php
+msgid "Use *, self or a full origin such as \"https://example.com\"."
+msgstr "Använd *, self eller ett fullständigt ursprung som \"https://example.com\"."
+
+#: includes/rest/class-sources-controller.php
+msgid "To deny this feature everywhere, use \"Block feature\" instead."
+msgstr "Använd \"Blockera funktionen\" om du vill neka funktionen överallt."

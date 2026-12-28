@@ -519,3 +519,33 @@ msgstr "Piilota tilin tiedot kirjautumisvirheistä"
 #: build/security.js:1 src/security/components/GeneralTab.js
 msgid "WordPress tells visitors whether a username exists or only the password was wrong. This replaces both messages with a generic one so accounts cannot be enumerated."
 msgstr "WordPress kertoo kävijälle, onko käyttäjätunnus olemassa vai oliko vain salasana väärä. Tämä korvaa molemmat viestit yleisellä viestillä, jotta tilejä ei voi luetella."
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Block feature?"
+msgstr "Estetäänkö ominaisuus?"
+
+#. translators: %s: browser feature name, e.g. camera
+#: build/security.js:1 src/security/components/DirectiveCard.js
+#, php-format
+msgid "Block %s for every origin, including this site? Its current sources will be removed. This cannot be undone."
+msgstr "Estetäänkö %s kaikilta lähteiltä, myös tältä sivustolta? Sen nykyiset lähteet poistetaan. Toimintoa ei voi kumota."
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Block feature"
+msgstr "Estä ominaisuus"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "(empty — feature denied)"
+msgstr "(tyhjä – ominaisuus estetty)"
+
+#: includes/rest/class-sources-controller.php
+msgid "Feature names can only contain letters, numbers, hyphens and underscores."
+msgstr "Ominaisuuden nimessä voi olla vain kirjaimia, numeroita, yhdysmerkkejä ja alaviivoja."
+
+#: includes/rest/class-sources-controller.php
+msgid "Use *, self or a full origin such as \"https://example.com\"."
+msgstr "Käytä arvoa *, self tai täydellistä lähdettä, kuten \"https://example.com\"."
+
+#: includes/rest/class-sources-controller.php
+msgid "To deny this feature everywhere, use \"Block feature\" instead."
+msgstr "Jos haluat estää ominaisuuden kaikkialla, käytä painiketta \"Estä ominaisuus\"."
