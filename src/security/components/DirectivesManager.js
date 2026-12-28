@@ -14,6 +14,16 @@ export default function DirectivesManager( {
 } ) {
 	const [ sources, setSources ] = useState( null );
 	const [ error, setError ] = useState( null );
+	// { directive, message } of the last source that could not be saved.
+	const [ saveError, setSaveError ] = useState( null );
+
+	const reportSaveError = ( directive, e ) =>
+		setSaveError( {
+			directive,
+			message:
+				e?.message ||
+				__( 'Failed to add source. Please try again.', 'jcore-turva' ),
+		} );
 
 	useEffect( () => {
 		apiFetch( {
@@ -43,6 +53,7 @@ export default function DirectivesManager( {
 	const usedDirectives = Object.keys( grouped );
 
 	const handleAddSource = async ( directive, value ) => {
+		setSaveError( null );
 		try {
 			const newSource = await apiFetch( {
 				path: '/jcore-turva/v1/sources',
@@ -64,8 +75,10 @@ export default function DirectivesManager( {
 				),
 				newSource,
 			] );
-		} catch {
-			// Source card will simply not appear; user can retry.
+			return true;
+		} catch ( e ) {
+			reportSaveError( directive, e );
+			return false;
 		}
 	};
 
@@ -91,7 +104,10 @@ export default function DirectivesManager( {
 	};
 
 	const handleEditSource = async ( id, value ) => {
-		const previous = sources.find( ( s ) => s.id === id )?.source;
+		const { source: previous, directive } = sources.find(
+			( s ) => s.id === id
+		);
+		setSaveError( null );
 		setSources( ( prev ) =>
 			prev.map( ( s ) => ( s.id === id ? { ...s, source: value } : s ) )
 		);
@@ -105,7 +121,8 @@ export default function DirectivesManager( {
 			setSources( ( prev ) =>
 				prev.map( ( s ) => ( s.id === id ? updated : s ) )
 			);
-		} catch {
+		} catch ( e ) {
+			reportSaveError( directive, e );
 			setSources( ( prev ) =>
 				prev.map( ( s ) =>
 					s.id === id ? { ...s, source: previous } : s
@@ -149,6 +166,7 @@ export default function DirectivesManager( {
 
 	const handleBlockDirective = async ( directive ) => {
 		const toDelete = sources.filter( ( s ) => s.directive === directive );
+		setSaveError( null );
 		try {
 			// An empty source renders as `feature=()`. Create it before removing the
 			// others so the directive never drops out of the header.
@@ -173,8 +191,8 @@ export default function DirectivesManager( {
 			setSources( ( prev ) =>
 				prev.filter( ( s ) => ! ids.includes( s.id ) )
 			);
-		} catch {
-			// The remaining sources stay listed; user can retry.
+		} catch ( e ) {
+			reportSaveError( directive, e );
 		}
 	};
 
@@ -239,6 +257,11 @@ export default function DirectivesManager( {
 						directive={ directive }
 						sources={ directiveSources }
 						sourcePlaceholder={ sourcePlaceholder }
+						error={
+							saveError?.directive === directive
+								? saveError.message
+								: null
+						}
 						showMatchType={ headerType === 'csp' }
 						onAddSource={ handleAddSource }
 						onToggleSource={ handleToggleSource }
@@ -252,6 +275,11 @@ export default function DirectivesManager( {
 						}
 					/>
 				)
+			) }
+			{ saveError && ! grouped[ saveError.directive ] && (
+				<p className="jcore-turva__error" role="alert">
+					{ saveError.message }
+				</p>
 			) }
 			<AddDirectivePanel
 				availableDirectives={ availableDirectives }

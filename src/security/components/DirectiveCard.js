@@ -121,8 +121,10 @@ function AddSourceForm( { directive, onAdd, placeholder } ) {
 			return;
 		}
 		setIsAdding( true );
-		await onAdd( directive, trimmed );
-		setValue( '' );
+		// Keep a rejected value so it can be corrected.
+		if ( await onAdd( directive, trimmed ) ) {
+			setValue( '' );
+		}
 		setIsAdding( false );
 	};
 
@@ -163,6 +165,7 @@ export default function DirectiveCard( {
 	directive,
 	sources,
 	sourcePlaceholder,
+	error,
 	showMatchType,
 	onAddSource,
 	onToggleSource,
@@ -311,6 +314,11 @@ export default function DirectiveCard( {
 							onAdd={ onAddSource }
 							placeholder={ sourcePlaceholder }
 						/>
+						{ error && (
+							<p className="jcore-turva__error" role="alert">
+								{ error }
+							</p>
+						) }
 						{ onBlockDirective && ! isBlocked && (
 							<Button
 								variant="link"

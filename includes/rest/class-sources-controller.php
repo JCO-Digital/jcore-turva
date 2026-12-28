@@ -178,6 +178,21 @@ final class Sources_Controller extends Controller {
 		$source      = $this->normalize_source( $header_type, $request->get_param( 'source' ) );
 		$enabled     = (int) $request->get_param( 'enabled' );
 
+		if ( is_wp_error( $source ) ) {
+			return $source;
+		}
+
+		if ( 'permissions' === $header_type ) {
+			$directive = Permissions::normalize_directive( $directive );
+			if ( '' === $directive ) {
+				return new \WP_Error(
+					'invalid_directive',
+					__( 'Feature names can only contain letters, numbers, hyphens and underscores.', 'jcore-turva' ),
+					array( 'status' => 400 )
+				);
+			}
+		}
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$inserted = $wpdb->insert(
 			Database::table( 'sources' ),
@@ -248,6 +263,9 @@ final class Sources_Controller extends Controller {
 
 		if ( isset( $data['source'] ) ) {
 			$data['source'] = $this->normalize_source( $row->header_type, $data['source'] );
+			if ( is_wp_error( $data['source'] ) ) {
+				return $data['source'];
+			}
 		}
 
 		$formats = array_map( static fn( $key ) => 'enabled' === $key ? '%d' : '%s', array_keys( $data ) );
@@ -355,7 +373,18 @@ final class Sources_Controller extends Controller {
 
 		foreach ( $directives as $item ) {
 			$directive = strtolower( sanitize_text_field( $item['directive'] ) );
-			$source    = $this->normalize_source( $header_type, sanitize_text_field( $item['source'] ) );
+			$source    = sanitize_text_field( $item['source'] );
+
+			if ( 'permissions' === $header_type ) {
+				if ( '' === Permissions::normalize_directive( $directive ) ) {
+					$skipped[ $directive ] = true;
+					continue;
+				}
+
+				// Leaving out an unusable source must not re-allow the feature, so
+				// an empty one is kept when nothing else is left.
+				$source = implode( ' ', Permissions::parse_source( $source )['valid'] );
+			}
 
 			// Generated policies often carry report-uri, report-to, sandbox and
 			// the like, which Turva either adds itself or doesn't manage.
@@ -365,6 +394,13 @@ final class Sources_Controller extends Controller {
 			}
 
 			$sources[ $directive ][] = $source;
+		}
+
+		if ( 'permissions' === $header_type ) {
+			foreach ( $sources as $directive => $directive_sources ) {
+				$allowed               = array_filter( $directive_sources, static fn( $source ) => '' !== $source );
+				$sources[ $directive ] = array_unique( empty( $allowed ) ? array( '' ) : $allowed );
+			}
 		}
 
 		// With multi-domain support on, regional Google variants are added at
@@ -481,13 +517,38 @@ final class Sources_Controller extends Controller {
 	}
 
 	/**
-	 * Normalizes a source value for the header it belongs to.
+	 * Normalizes a source value for the header it belongs to, or rejects it.
 	 *
 	 * @param string $header_type Header type.
-	 * @param string $source      Source value.
+	 * @param string $source      Source value. Empty denies the feature.
+	 *
+	 * @return string|\WP_Error
 	 */
-	private function normalize_source( string $header_type, string $source ): string {
-		return 'permissions' === $header_type ? Permissions::normalize_source( $source ) : $source;
+	private function normalize_source( string $header_type, string $source ): string|\WP_Error {
+		if ( 'permissions' !== $header_type || '' === $source ) {
+			return $source;
+		}
+
+		$parsed = Permissions::parse_source( $source );
+
+		if ( ! empty( $parsed['invalid'] ) ) {
+			return new \WP_Error(
+				'invalid_source',
+				__( 'Use *, self or a full origin such as "https://example.com".', 'jcore-turva' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		// Saved next to other sources, an empty one would silently do nothing.
+		if ( empty( $parsed['valid'] ) ) {
+			return new \WP_Error(
+				'empty_source',
+				__( 'To deny this feature everywhere, use "Block feature" instead.', 'jcore-turva' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		return implode( ' ', $parsed['valid'] );
 	}
 
 	/**
