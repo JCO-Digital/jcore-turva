@@ -54,7 +54,16 @@ export default function DirectivesManager( {
 					enabled: true,
 				},
 			} );
-			setSources( ( prev ) => [ ...prev, newSource ] );
+			setSources( ( prev ) => [
+				// The server drops the empty "denied" source once an origin is allowed.
+				...prev.filter(
+					( s ) =>
+						headerType !== 'permissions' ||
+						s.directive !== directive ||
+						s.source !== ''
+				),
+				newSource,
+			] );
 		} catch {
 			// Source card will simply not appear; user can retry.
 		}
@@ -138,6 +147,37 @@ export default function DirectivesManager( {
 		}
 	};
 
+	const handleBlockDirective = async ( directive ) => {
+		const toDelete = sources.filter( ( s ) => s.directive === directive );
+		try {
+			// An empty source renders as `feature=()`. Create it before removing the
+			// others so the directive never drops out of the header.
+			const blocked = await apiFetch( {
+				path: '/jcore-turva/v1/sources',
+				method: 'POST',
+				data: {
+					header_type: headerType,
+					directive,
+					source: '',
+					enabled: true,
+				},
+			} );
+			setSources( ( prev ) => [ ...prev, blocked ] );
+
+			const ids = toDelete.map( ( s ) => s.id );
+			await apiFetch( {
+				path: '/jcore-turva/v1/sources',
+				method: 'DELETE',
+				data: { ids },
+			} );
+			setSources( ( prev ) =>
+				prev.filter( ( s ) => ! ids.includes( s.id ) )
+			);
+		} catch {
+			// The remaining sources stay listed; user can retry.
+		}
+	};
+
 	const handleAddDirective = async ( directive ) => {
 		// Flag directives use a placeholder source value; the PHP builder ignores it.
 		if ( FLAG_DIRECTIVES.includes( directive ) ) {
@@ -205,6 +245,11 @@ export default function DirectivesManager( {
 						onEditSource={ handleEditSource }
 						onDeleteSource={ handleDeleteSource }
 						onDeleteDirective={ handleDeleteDirective }
+						onBlockDirective={
+							headerType === 'permissions'
+								? handleBlockDirective
+								: undefined
+						}
 					/>
 				)
 			) }

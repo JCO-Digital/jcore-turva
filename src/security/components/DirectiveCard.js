@@ -169,10 +169,16 @@ export default function DirectiveCard( {
 	onEditSource,
 	onDeleteSource,
 	onDeleteDirective,
+	onBlockDirective,
 } ) {
 	const isFlag = FLAG_DIRECTIVES.includes( directive );
 	const flagSource = isFlag ? sources[ 0 ] : null;
 	const [ isConfirmingDelete, setIsConfirmingDelete ] = useState( false );
+	const [ isConfirmingBlock, setIsConfirmingBlock ] = useState( false );
+	const isBlocked =
+		sources.length === 1 &&
+		sources[ 0 ].source === '' &&
+		sources[ 0 ].enabled;
 
 	return (
 		<div
@@ -240,6 +246,42 @@ export default function DirectiveCard( {
 					</div>
 				</Modal>
 			) }
+			{ isConfirmingBlock && (
+				<Modal
+					title={ __( 'Block feature?', 'jcore-turva' ) }
+					size="small"
+					onRequestClose={ () => setIsConfirmingBlock( false ) }
+				>
+					<p>
+						{ sprintf(
+							/* translators: %s: browser feature name, e.g. camera */
+							__(
+								'Block %s for every origin, including this site? Its current sources will be removed. This cannot be undone.',
+								'jcore-turva'
+							),
+							directive
+						) }
+					</p>
+					<div className="jcore-turva__modal-actions">
+						<Button
+							variant="primary"
+							isDestructive
+							onClick={ () => {
+								setIsConfirmingBlock( false );
+								onBlockDirective( directive );
+							} }
+						>
+							{ __( 'Block feature', 'jcore-turva' ) }
+						</Button>
+						<Button
+							variant="tertiary"
+							onClick={ () => setIsConfirmingBlock( false ) }
+						>
+							{ __( 'Cancel', 'jcore-turva' ) }
+						</Button>
+					</div>
+				</Modal>
+			) }
 			<div className="jcore-turva__directive-body">
 				{ isFlag ? (
 					<ToggleControl
@@ -269,6 +311,15 @@ export default function DirectiveCard( {
 							onAdd={ onAddSource }
 							placeholder={ sourcePlaceholder }
 						/>
+						{ onBlockDirective && ! isBlocked && (
+							<Button
+								variant="link"
+								isDestructive
+								onClick={ () => setIsConfirmingBlock( true ) }
+							>
+								{ __( 'Block feature', 'jcore-turva' ) }
+							</Button>
+						) }
 					</>
 				) }
 			</div>
