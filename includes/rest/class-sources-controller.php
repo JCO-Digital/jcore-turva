@@ -493,7 +493,7 @@ final class Sources_Controller extends Controller {
 	 * @return array<string, mixed>
 	 */
 	private function source_args( bool $require_all ): array {
-		return array(
+		$args = array(
 			'header_type' => array(
 				'type'              => 'string',
 				'enum'              => array( 'csp', 'permissions' ),
@@ -511,9 +511,16 @@ final class Sources_Controller extends Controller {
 				'sanitize_callback' => 'sanitize_text_field',
 			),
 			'enabled'     => array(
-				'type'    => 'boolean',
-				'default' => true,
+				'type' => 'boolean',
 			),
 		);
+
+		// Only on create: a default on update would re-enable a disabled source
+		// whenever its value is edited.
+		if ( $require_all ) {
+			$args['enabled']['default'] = true;
+		}
+
+		return $args;
 	}
 }
