@@ -180,11 +180,11 @@ msgstr "Dokumenttien URI-osoitteet"
 #: build/security.js:1 src/security/components/CspTab.js:58
 #: src/security/components/DirectiveCard.js:58
 msgid "e.g. 'self', 'unsafe-inline', https://cdn.example.com"
-msgstr "esim. 'self', 'unsafe-inline', https://cdn.esimerkki.fi"
+msgstr "esim. 'self', 'unsafe-inline', https://cdn.example.com"
 
 #: build/security.js:1 src/security/components/PermissionsTab.js:17
 msgid "e.g. self, *, \"https://example.com\""
-msgstr "esim. self, *, \"https://esimerkki.fi\""
+msgstr "esim. self, *, \"https://example.com\""
 
 #: build/security.js:1 src/security/components/CspTab.js:34
 msgid ""
@@ -208,7 +208,7 @@ msgid ""
 "Edit the value to allow, e.g. 'self', 'unsafe-inline', or https://example.com"
 msgstr ""
 "Muokkaa sallittavaa arvoa, esim. 'self', 'unsafe-inline' tai https:"
-"//esimerkki.fi"
+"//example.com"
 
 #: build/security.js:1 src/security/components/DirectiveCard.js:21
 #: src/security/components/DirectiveCard.js:119

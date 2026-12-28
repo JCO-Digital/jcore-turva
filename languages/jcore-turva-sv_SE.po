@@ -179,11 +179,11 @@ msgstr "Dokument-URI:er"
 #: build/security.js:1 src/security/components/CspTab.js:58
 #: src/security/components/DirectiveCard.js:58
 msgid "e.g. 'self', 'unsafe-inline', https://cdn.example.com"
-msgstr "t.ex. 'self', 'unsafe-inline', https://cdn.exempel.se"
+msgstr "t.ex. 'self', 'unsafe-inline', https://cdn.example.com"
 
 #: build/security.js:1 src/security/components/PermissionsTab.js:17
 msgid "e.g. self, *, \"https://example.com\""
-msgstr "t.ex. self, *, \"https://exempel.se\""
+msgstr "t.ex. self, *, \"https://example.com\""
 
 #: build/security.js:1 src/security/components/CspTab.js:34
 msgid ""
@@ -207,7 +207,7 @@ msgid ""
 "Edit the value to allow, e.g. 'self', 'unsafe-inline', or https://example.com"
 msgstr ""
 "Redigera värdet som ska tillåtas, t.ex. 'self', 'unsafe-inline' eller https:"
-"//exempel.se"
+"//example.com"
 
 #: build/security.js:1 src/security/components/DirectiveCard.js:21
 #: src/security/components/DirectiveCard.js:119
