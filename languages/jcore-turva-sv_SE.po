@@ -54,7 +54,7 @@ msgstr "Arkivera alla"
 
 #: build/security.js:1 src/security/components/ReportsTab.js:399
 msgid "Archive Processed"
-msgstr "Arkivera bearbetade rapporter"
+msgstr "Arkivera behandlade rapporter"
 
 #: build/security.js:1 src/security/components/ReportsTab.js:391
 msgid "Archived"
@@ -120,10 +120,7 @@ msgstr "Styr hur Content Security Policy tillämpas."
 msgid ""
 "Control which browser features are allowed on this site. Each directive "
 "takes one or more origins: * (all), self, or \"https://example.com\"."
-msgstr ""
-"Styr vilka webbläsarfunktioner som är tillåtna på denna webbplats. Varje "
-"direktiv tar en eller flera ursprung: * (alla), self eller \"https://exempel."
-"se\"."
+msgstr "Styr vilka webbläsarfunktioner som är tillåtna på denna webbplats. Varje direktiv tar ett eller flera ursprung: * (alla), self eller \"https://example.com\"."
 
 #: build/security.js:1 src/security/components/GeneralTab.js:192
 msgid "Controls how much referrer information is included with requests."
@@ -182,11 +179,11 @@ msgstr "Dokument-URI:er"
 #: build/security.js:1 src/security/components/CspTab.js:58
 #: src/security/components/DirectiveCard.js:58
 msgid "e.g. 'self', 'unsafe-inline', https://cdn.example.com"
-msgstr "t.ex. 'self', 'unsafe-inline', https://cdn.exempel.se"
+msgstr "t.ex. 'self', 'unsafe-inline', https://cdn.example.com"
 
 #: build/security.js:1 src/security/components/PermissionsTab.js:17
 msgid "e.g. self, *, \"https://example.com\""
-msgstr "t.ex. self, *, \"https://exempel.se\""
+msgstr "t.ex. self, *, \"https://example.com\""
 
 #: build/security.js:1 src/security/components/CspTab.js:34
 msgid ""
@@ -210,7 +207,7 @@ msgid ""
 "Edit the value to allow, e.g. 'self', 'unsafe-inline', or https://example.com"
 msgstr ""
 "Redigera värdet som ska tillåtas, t.ex. 'self', 'unsafe-inline' eller https:"
-"//exempel.se"
+"//example.com"
 
 #: build/security.js:1 src/security/components/DirectiveCard.js:21
 #: src/security/components/DirectiveCard.js:119
@@ -323,7 +320,7 @@ msgstr "Markera som behandlad"
 
 #: build/security.js:1 src/security/components/GeneralTab.js:141
 msgid "Max Age (seconds)"
-msgstr "Max ålder (sekunder)"
+msgstr "Maxålder (sekunder)"
 
 #: build/security.js:1 src/security/components/ImportCspModal.js:91
 msgid "Merge CSP"
@@ -484,7 +481,7 @@ msgstr "Brutet direktiv"
 
 #: build/security.js:1 src/security/App.js:12
 msgid "Violation Reports"
-msgstr "Överträdelse-rapporter"
+msgstr "Överträdelserapporter"
 
 #: build/security.js:1 src/security/components/GeneralTab.js:164
 msgid "X-Content-Type-Options: nosniff"
@@ -517,3 +514,291 @@ msgstr "Dölj kontouppgifter i inloggningsfel"
 #: build/security.js:1 src/security/components/GeneralTab.js
 msgid "WordPress tells visitors whether a username exists or only the password was wrong. This replaces both messages with a generic one so accounts cannot be enumerated."
 msgstr "WordPress berättar för besökare om ett användarnamn finns eller om bara lösenordet var fel. Detta ersätter båda meddelandena med ett generiskt så att konton inte kan räknas upp."
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Block feature?"
+msgstr "Blockera funktionen?"
+
+#. translators: %s: browser feature name, e.g. camera
+#: build/security.js:1 src/security/components/DirectiveCard.js
+#, php-format
+msgid "Block %s for every origin, including this site? Its current sources will be removed. This cannot be undone."
+msgstr "Blockera %s för alla ursprung, även den här webbplatsen? Dess nuvarande källor tas bort. Detta kan inte ångras."
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Block feature"
+msgstr "Blockera funktionen"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "(empty — feature denied)"
+msgstr "(tom – funktionen blockerad)"
+
+#: includes/rest/class-sources-controller.php
+msgid "Feature names can only contain letters, numbers, hyphens and underscores."
+msgstr "Funktionsnamn får bara innehålla bokstäver, siffror, bindestreck och understreck."
+
+#: includes/rest/class-sources-controller.php
+msgid "Use *, self or a full origin such as \"https://example.com\"."
+msgstr "Använd *, self eller ett fullständigt ursprung som \"https://example.com\"."
+
+#: includes/rest/class-sources-controller.php
+msgid "To deny this feature everywhere, use \"Block feature\" instead."
+msgstr "Använd \"Blockera funktionen\" om du vill neka funktionen överallt."
+
+#: build/security.js:1 src/security/App.js
+msgid "CSP"
+msgstr "CSP"
+
+#: build/security.js:1 src/security/App.js
+msgid "Permissions"
+msgstr "Behörigheter"
+
+#: build/security.js:1 src/security/App.js
+msgid "Reports"
+msgstr "Rapporter"
+
+#: build/security.js:1 src/security/components/GeneralTab.js
+msgid "Theme Compatibility"
+msgstr "Temakompatibilitet"
+
+#: build/security.js:1 src/security/components/GeneralTab.js
+msgid "Disable JCORE 2 theme security headers"
+msgstr "Inaktivera säkerhetsheadrar från temat JCORE 2"
+
+#: build/security.js:1 src/security/components/GeneralTab.js
+msgid "The JCORE 2 theme sends its own security headers and adds a second Security page under Settings. This plugin replaces that functionality entirely."
+msgstr "Temat JCORE 2 skickar egna säkerhetsheadrar och lägger till en andra Säkerhet-sida under Inställningar. Det här tillägget ersätter den funktionaliteten helt."
+
+#: build/security.js:1 src/security/components/GeneralTab.js
+msgid "The theme is sending its own headers alongside this plugin. Browsers combine multiple Content-Security-Policy headers into the strictest common set, so the theme policy will keep blocking resources allowed here."
+msgstr "Temat skickar egna headrar vid sidan av det här tillägget. Webbläsare kombinerar flera Content-Security-Policy-headrar till den striktaste gemensamma uppsättningen, så temats policy fortsätter att blockera resurser som tillåts här."
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Source"
+msgstr "Källa"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Edit source"
+msgstr "Redigera källa"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Save"
+msgstr "Spara"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Remove"
+msgstr "Ta bort"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Remove directive?"
+msgstr "Ta bort direktivet?"
+
+#. translators: %s: CSP directive name
+#: build/security.js:1 src/security/components/DirectiveCard.js
+#, php-format
+msgid "Remove %s from the policy?"
+msgstr "Ta bort %s från policyn?"
+
+#. translators: 1: directive name, 2: number of sources
+#: build/security.js:1 src/security/components/DirectiveCard.js
+#, php-format
+msgid "Remove %1$s and its %2$d source? This cannot be undone."
+msgid_plural "Remove %1$s and all %2$d of its sources? This cannot be undone."
+msgstr[0] "Ta bort %1$s och dess %2$d källa? Detta kan inte ångras."
+msgstr[1] "Ta bort %1$s och alla dess %2$d källor? Detta kan inte ångras."
+
+#: build/security.js:1 src/security/utils.js
+msgid "Keyword"
+msgstr "Nyckelord"
+
+#: build/security.js:1 src/security/components/CspTab.js
+msgid "whole host"
+msgstr "hela värden"
+
+#: build/security.js:1 src/security/components/CspTab.js
+msgid "subdomains only"
+msgstr "endast underdomäner"
+
+#: build/security.js:1 src/security/components/CspTab.js
+msgid "directory and below"
+msgstr "katalog och underkataloger"
+
+#: build/security.js:1 src/security/components/CspTab.js
+msgid "exact file only"
+msgstr "endast exakt fil"
+
+#: build/security.js:1 src/security/utils.js
+msgid "Matches any host (except data:, blob: and similar schemes)."
+msgstr "Matchar alla värdar (utom data:, blob: och liknande scheman)."
+
+#. translators: %s: URL scheme, e.g. https:
+#: build/security.js:1 src/security/utils.js
+#, php-format
+msgid "Matches anything using the %s scheme."
+msgstr "Matchar allt som använder schemat %s."
+
+#. translators: 1: domain, e.g. example.com
+#: build/security.js:1 src/security/utils.js
+#, php-format
+msgid "Matches subdomains of %1$s, but not %1$s itself."
+msgstr "Matchar underdomäner till %1$s, men inte %1$s i sig."
+
+#: build/security.js:1 src/security/utils.js
+msgid "Matches any path on this host."
+msgstr "Matchar alla sökvägar på den här värden."
+
+#. translators: %s: URL path ending in a slash
+#: build/security.js:1 src/security/utils.js
+#, php-format
+msgid "Matches %s and everything below it."
+msgstr "Matchar %s och allt därunder."
+
+#. translators: %s: URL path
+#: build/security.js:1 src/security/utils.js
+#, php-format
+msgid "Matches only the exact path %s. End it with / to match a directory."
+msgstr "Matchar endast den exakta sökvägen %s. Avsluta med / för att matcha en katalog."
+
+#: build/security.js:1 src/security/components/CspTab.js src/security/components/ImportJcore2Modal.js src/security/components/PermissionsTab.js
+msgid "Import from JCORE 2"
+msgstr "Importera från JCORE 2"
+
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+msgid "The policy currently configured in the JCORE 2 theme. Importing copies it here so the theme module can be switched off without loosening the policy."
+msgstr "Den policy som just nu är konfigurerad i temat JCORE 2. Importen kopierar den hit så att temats modul kan stängas av utan att policyn blir mindre strikt."
+
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+msgid "The JCORE 2 theme has no policy configured for this header."
+msgstr "Temat JCORE 2 har ingen policy konfigurerad för den här headern."
+
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+msgid "Could not read the policy from the JCORE 2 theme."
+msgstr "Det gick inte att läsa policyn från temat JCORE 2."
+
+#. translators: %d: number of sources found.
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+#, php-format
+msgid "%d source found."
+msgid_plural "%d sources found."
+msgstr[0] "%d källa hittades."
+msgstr[1] "%d källor hittades."
+
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+msgid "Merge"
+msgstr "Slå ihop"
+
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+msgid "Replace"
+msgstr "Ersätt"
+
+#. translators: %s: comma-separated list of CSP directives
+#: build/security.js:1 src/security/components/ImportCspModal.js
+#, php-format
+msgid "These directives are not managed here and will be skipped: %s"
+msgstr "Dessa direktiv hanteras inte här och hoppas över: %s"
+
+#. translators: %s: comma-separated list of CSP sources
+#: build/security.js:1 src/security/components/ImportCspModal.js
+#, php-format
+msgid "Other regional Google domains will be skipped, as Google Multi-Domain Support adds them for: %s"
+msgstr "Andra regionala Google-domäner hoppas över, eftersom Stöd för flera Google-domäner lägger till dem för: %s"
+
+#. translators: %s: comma-separated list of CSP sources
+#: build/security.js:1 src/security/components/ImportCspModal.js
+#, php-format
+msgid "When merging, regional Google domains already covered by these existing sources are skipped too: %s"
+msgstr "Vid sammanslagning hoppas även regionala Google-domäner över som redan täcks av dessa befintliga källor: %s"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Violation Report"
+msgstr "Överträdelserapport"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Ignored"
+msgstr "Ignorerade"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Ignore"
+msgstr "Ignorera"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Ignore: never show this report in New again"
+msgstr "Ignorera: visa aldrig den här rapporten under Nya igen"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Ignored reports never come back to the new view. Repeat violations only increase their count."
+msgstr "Ignorerade rapporter kommer aldrig tillbaka till vyn Nya. Upprepade överträdelser ökar bara deras antal."
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "No ignored reports."
+msgstr "Inga ignorerade rapporter."
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Resurfaced"
+msgstr "Återkommen"
+
+#. translators: %s: date and time
+#: build/security.js:1 src/security/components/ReportsTab.js
+#, php-format
+msgid "This report was archived, but the violation happened again on %s."
+msgstr "Den här rapporten arkiverades, men överträdelsen inträffade igen %s."
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "In document:"
+msgstr "I dokumentet:"
+
+#. translators: %d: number of more URIs
+#: build/security.js:1 src/security/components/ReportsTab.js
+#, php-format
+msgid "+%d more"
+msgstr "+%d till"
+
+#. translators: %d: number of occurrences
+#: build/security.js:1 src/security/components/ReportsTab.js
+#, php-format
+msgid "%d occurrence"
+msgid_plural "%d occurrences"
+msgstr[0] "%d förekomst"
+msgstr[1] "%d förekomster"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Last seen:"
+msgstr "Senast sedd:"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Mark allowed as processed"
+msgstr "Markera tillåtna som behandlade"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Failed to check reports."
+msgstr "Misslyckades med att kontrollera rapporter."
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "No unprocessed reports are allowed by the current policy."
+msgstr "Inga obehandlade rapporter tillåts av den nuvarande policyn."
+
+#. translators: %d: number of reports
+#: build/security.js:1 src/security/components/ReportsTab.js
+#, php-format
+msgid "%d report is allowed by the current policy and was marked as processed."
+msgid_plural "%d reports are allowed by the current policy and were marked as processed."
+msgstr[0] "%d rapport tillåts av den nuvarande policyn och markerades som behandlad."
+msgstr[1] "%d rapporter tillåts av den nuvarande policyn och markerades som behandlade."
+
+#. translators: %d: number of reports
+#: build/security.js:1 src/security/components/ReportsTab.js
+#, php-format
+msgid "%d other report is now allowed by the policy and was marked as processed."
+msgid_plural "%d other reports are now allowed by the policy and were marked as processed."
+msgstr[0] "%d annan rapport tillåts nu av policyn och markerades som behandlad."
+msgstr[1] "%d andra rapporter tillåts nu av policyn och markerades som behandlade."
+
+#. Plugin URI of the plugin
+#: jcore-turva.php
+msgid "https://github.com/JCO-Digital/jcore-turva"
+msgstr "https://github.com/JCO-Digital/jcore-turva"
+
+#. Author of the plugin
+#: jcore-turva.php
+msgid "J&Co Digital Oy"
+msgstr "J&Co Digital Oy"

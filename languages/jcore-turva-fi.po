@@ -121,10 +121,7 @@ msgstr "Määritä, miten Content Security Policy -käytäntöä sovelletaan."
 msgid ""
 "Control which browser features are allowed on this site. Each directive "
 "takes one or more origins: * (all), self, or \"https://example.com\"."
-msgstr ""
-"Hallitse sivustolla sallittuja web-selaimen ominaisuuksia. Jokainen "
-"direktiivi ottaa yhden tai useamman lähteen: * (kaikki), self tai \"https:"
-"//esimerkki.fi\"."
+msgstr "Hallitse sivustolla sallittuja web-selaimen ominaisuuksia. Jokainen direktiivi ottaa yhden tai useamman lähteen: * (kaikki), self tai \"https://example.com\"."
 
 #: build/security.js:1 src/security/components/GeneralTab.js:192
 msgid "Controls how much referrer information is included with requests."
@@ -183,11 +180,11 @@ msgstr "Dokumenttien URI-osoitteet"
 #: build/security.js:1 src/security/components/CspTab.js:58
 #: src/security/components/DirectiveCard.js:58
 msgid "e.g. 'self', 'unsafe-inline', https://cdn.example.com"
-msgstr "esim. 'self', 'unsafe-inline', https://cdn.esimerkki.fi"
+msgstr "esim. 'self', 'unsafe-inline', https://cdn.example.com"
 
 #: build/security.js:1 src/security/components/PermissionsTab.js:17
 msgid "e.g. self, *, \"https://example.com\""
-msgstr "esim. self, *, \"https://esimerkki.fi\""
+msgstr "esim. self, *, \"https://example.com\""
 
 #: build/security.js:1 src/security/components/CspTab.js:34
 msgid ""
@@ -211,7 +208,7 @@ msgid ""
 "Edit the value to allow, e.g. 'self', 'unsafe-inline', or https://example.com"
 msgstr ""
 "Muokkaa sallittavaa arvoa, esim. 'self', 'unsafe-inline' tai https:"
-"//esimerkki.fi"
+"//example.com"
 
 #: build/security.js:1 src/security/components/DirectiveCard.js:21
 #: src/security/components/DirectiveCard.js:119
@@ -474,7 +471,7 @@ msgstr "Tuntematon virhe"
 
 #: build/security.js:1 src/security/components/ReportsTab.js:470
 msgid "Unmark as processed"
-msgstr "Poista merkintä käsitellystä"
+msgstr "Poista käsitelty-merkintä"
 
 #: build/security.js:1 src/security/components/GeneralTab.js:49
 msgid "Unsafe URL - sends full URL everywhere (not recommended)"
@@ -519,3 +516,291 @@ msgstr "Piilota tilin tiedot kirjautumisvirheistä"
 #: build/security.js:1 src/security/components/GeneralTab.js
 msgid "WordPress tells visitors whether a username exists or only the password was wrong. This replaces both messages with a generic one so accounts cannot be enumerated."
 msgstr "WordPress kertoo kävijälle, onko käyttäjätunnus olemassa vai oliko vain salasana väärä. Tämä korvaa molemmat viestit yleisellä viestillä, jotta tilejä ei voi luetella."
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Block feature?"
+msgstr "Estetäänkö ominaisuus?"
+
+#. translators: %s: browser feature name, e.g. camera
+#: build/security.js:1 src/security/components/DirectiveCard.js
+#, php-format
+msgid "Block %s for every origin, including this site? Its current sources will be removed. This cannot be undone."
+msgstr "Estetäänkö %s kaikilta lähteiltä, myös tältä sivustolta? Sen nykyiset lähteet poistetaan. Toimintoa ei voi kumota."
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Block feature"
+msgstr "Estä ominaisuus"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "(empty — feature denied)"
+msgstr "(tyhjä – ominaisuus estetty)"
+
+#: includes/rest/class-sources-controller.php
+msgid "Feature names can only contain letters, numbers, hyphens and underscores."
+msgstr "Ominaisuuden nimessä voi olla vain kirjaimia, numeroita, yhdysmerkkejä ja alaviivoja."
+
+#: includes/rest/class-sources-controller.php
+msgid "Use *, self or a full origin such as \"https://example.com\"."
+msgstr "Käytä arvoa *, self tai täydellistä lähdettä, kuten \"https://example.com\"."
+
+#: includes/rest/class-sources-controller.php
+msgid "To deny this feature everywhere, use \"Block feature\" instead."
+msgstr "Jos haluat estää ominaisuuden kaikkialla, käytä painiketta \"Estä ominaisuus\"."
+
+#: build/security.js:1 src/security/App.js
+msgid "CSP"
+msgstr "CSP"
+
+#: build/security.js:1 src/security/App.js
+msgid "Permissions"
+msgstr "Käyttöoikeudet"
+
+#: build/security.js:1 src/security/App.js
+msgid "Reports"
+msgstr "Raportit"
+
+#: build/security.js:1 src/security/components/GeneralTab.js
+msgid "Theme Compatibility"
+msgstr "Teeman yhteensopivuus"
+
+#: build/security.js:1 src/security/components/GeneralTab.js
+msgid "Disable JCORE 2 theme security headers"
+msgstr "Poista JCORE 2 -teeman tietoturvaotsakkeet käytöstä"
+
+#: build/security.js:1 src/security/components/GeneralTab.js
+msgid "The JCORE 2 theme sends its own security headers and adds a second Security page under Settings. This plugin replaces that functionality entirely."
+msgstr "JCORE 2 -teema lähettää omat tietoturvaotsakkeensa ja lisää Asetukset-valikkoon toisen Tietoturva-sivun. Tämä lisäosa korvaa nämä toiminnot kokonaan."
+
+#: build/security.js:1 src/security/components/GeneralTab.js
+msgid "The theme is sending its own headers alongside this plugin. Browsers combine multiple Content-Security-Policy headers into the strictest common set, so the theme policy will keep blocking resources allowed here."
+msgstr "Teema lähettää omat otsakkeensa tämän lisäosan otsakkeiden rinnalla. Selaimet yhdistävät useat Content-Security-Policy-otsakkeet tiukimmaksi yhteiseksi joukoksi, joten teeman käytäntö estää edelleen täällä sallittuja resursseja."
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Source"
+msgstr "Lähde"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Edit source"
+msgstr "Muokkaa lähdettä"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Save"
+msgstr "Tallenna"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Remove"
+msgstr "Poista"
+
+#: build/security.js:1 src/security/components/DirectiveCard.js
+msgid "Remove directive?"
+msgstr "Poistetaanko direktiivi?"
+
+#. translators: %s: CSP directive name
+#: build/security.js:1 src/security/components/DirectiveCard.js
+#, php-format
+msgid "Remove %s from the policy?"
+msgstr "Poistetaanko %s käytännöstä?"
+
+#. translators: 1: directive name, 2: number of sources
+#: build/security.js:1 src/security/components/DirectiveCard.js
+#, php-format
+msgid "Remove %1$s and its %2$d source? This cannot be undone."
+msgid_plural "Remove %1$s and all %2$d of its sources? This cannot be undone."
+msgstr[0] "Poistetaanko %1$s ja sen %2$d lähde? Toimintoa ei voi kumota."
+msgstr[1] "Poistetaanko %1$s ja kaikki sen %2$d lähdettä? Toimintoa ei voi kumota."
+
+#: build/security.js:1 src/security/utils.js
+msgid "Keyword"
+msgstr "Avainsana"
+
+#: build/security.js:1 src/security/components/CspTab.js
+msgid "whole host"
+msgstr "koko isäntä"
+
+#: build/security.js:1 src/security/components/CspTab.js
+msgid "subdomains only"
+msgstr "vain alidomainit"
+
+#: build/security.js:1 src/security/components/CspTab.js
+msgid "directory and below"
+msgstr "hakemisto alihakemistoineen"
+
+#: build/security.js:1 src/security/components/CspTab.js
+msgid "exact file only"
+msgstr "vain tämä tiedosto"
+
+#: build/security.js:1 src/security/utils.js
+msgid "Matches any host (except data:, blob: and similar schemes)."
+msgstr "Vastaa mitä tahansa isäntää (paitsi data:, blob: ja vastaavia skeemoja)."
+
+#. translators: %s: URL scheme, e.g. https:
+#: build/security.js:1 src/security/utils.js
+#, php-format
+msgid "Matches anything using the %s scheme."
+msgstr "Vastaa kaikkea, mikä käyttää skeemaa %s."
+
+#. translators: 1: domain, e.g. example.com
+#: build/security.js:1 src/security/utils.js
+#, php-format
+msgid "Matches subdomains of %1$s, but not %1$s itself."
+msgstr "Vastaa verkkotunnuksen %1$s alidomaineja, mutta ei itse verkkotunnusta %1$s."
+
+#: build/security.js:1 src/security/utils.js
+msgid "Matches any path on this host."
+msgstr "Vastaa mitä tahansa polkua tällä isännällä."
+
+#. translators: %s: URL path ending in a slash
+#: build/security.js:1 src/security/utils.js
+#, php-format
+msgid "Matches %s and everything below it."
+msgstr "Vastaa polkua %s ja kaikkea sen alla."
+
+#. translators: %s: URL path
+#: build/security.js:1 src/security/utils.js
+#, php-format
+msgid "Matches only the exact path %s. End it with / to match a directory."
+msgstr "Vastaa vain täsmällistä polkua %s. Lisää loppuun /, jos haluat sen vastaavan hakemistoa."
+
+#: build/security.js:1 src/security/components/CspTab.js src/security/components/ImportJcore2Modal.js src/security/components/PermissionsTab.js
+msgid "Import from JCORE 2"
+msgstr "Tuo JCORE 2 -teemasta"
+
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+msgid "The policy currently configured in the JCORE 2 theme. Importing copies it here so the theme module can be switched off without loosening the policy."
+msgstr "JCORE 2 -teemaan tällä hetkellä määritetty käytäntö. Tuonti kopioi sen tänne, jotta teeman moduuli voidaan poistaa käytöstä käytännön löystymättä."
+
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+msgid "The JCORE 2 theme has no policy configured for this header."
+msgstr "JCORE 2 -teemassa ei ole määritetty käytäntöä tälle otsakkeelle."
+
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+msgid "Could not read the policy from the JCORE 2 theme."
+msgstr "Käytäntöä ei voitu lukea JCORE 2 -teemasta."
+
+#. translators: %d: number of sources found.
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+#, php-format
+msgid "%d source found."
+msgid_plural "%d sources found."
+msgstr[0] "%d lähde löytyi."
+msgstr[1] "%d lähdettä löytyi."
+
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+msgid "Merge"
+msgstr "Yhdistä"
+
+#: build/security.js:1 src/security/components/ImportJcore2Modal.js
+msgid "Replace"
+msgstr "Korvaa"
+
+#. translators: %s: comma-separated list of CSP directives
+#: build/security.js:1 src/security/components/ImportCspModal.js
+#, php-format
+msgid "These directives are not managed here and will be skipped: %s"
+msgstr "Näitä direktiivejä ei hallita täällä, joten ne ohitetaan: %s"
+
+#. translators: %s: comma-separated list of CSP sources
+#: build/security.js:1 src/security/components/ImportCspModal.js
+#, php-format
+msgid "Other regional Google domains will be skipped, as Google Multi-Domain Support adds them for: %s"
+msgstr "Muut Googlen alueelliset verkkotunnukset ohitetaan, koska Google Multi-Domain -tuki lisää ne näille: %s"
+
+#. translators: %s: comma-separated list of CSP sources
+#: build/security.js:1 src/security/components/ImportCspModal.js
+#, php-format
+msgid "When merging, regional Google domains already covered by these existing sources are skipped too: %s"
+msgstr "Yhdistettäessä ohitetaan myös Googlen alueelliset verkkotunnukset, jotka nämä nykyiset lähteet jo kattavat: %s"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Violation Report"
+msgstr "Poikkeamaraportti"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Ignored"
+msgstr "Ohitetut"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Ignore"
+msgstr "Ohita"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Ignore: never show this report in New again"
+msgstr "Ohita: älä näytä tätä raporttia enää Uudet-näkymässä"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Ignored reports never come back to the new view. Repeat violations only increase their count."
+msgstr "Ohitetut raportit eivät enää palaa Uudet-näkymään. Toistuvat poikkeamat vain kasvattavat niiden määrää."
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "No ignored reports."
+msgstr "Ei ohitettuja raportteja."
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Resurfaced"
+msgstr "Ilmennyt uudelleen"
+
+#. translators: %s: date and time
+#: build/security.js:1 src/security/components/ReportsTab.js
+#, php-format
+msgid "This report was archived, but the violation happened again on %s."
+msgstr "Tämä raportti arkistoitiin, mutta poikkeama ilmeni uudelleen: %s."
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "In document:"
+msgstr "Dokumentissa:"
+
+#. translators: %d: number of more URIs
+#: build/security.js:1 src/security/components/ReportsTab.js
+#, php-format
+msgid "+%d more"
+msgstr "+%d muuta"
+
+#. translators: %d: number of occurrences
+#: build/security.js:1 src/security/components/ReportsTab.js
+#, php-format
+msgid "%d occurrence"
+msgid_plural "%d occurrences"
+msgstr[0] "%d esiintymä"
+msgstr[1] "%d esiintymää"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Last seen:"
+msgstr "Viimeksi havaittu:"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Mark allowed as processed"
+msgstr "Merkitse sallitut käsitellyiksi"
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "Failed to check reports."
+msgstr "Raporttien tarkistaminen epäonnistui."
+
+#: build/security.js:1 src/security/components/ReportsTab.js
+msgid "No unprocessed reports are allowed by the current policy."
+msgstr "Nykyinen käytäntö ei salli yhtään käsittelemätöntä raporttia."
+
+#. translators: %d: number of reports
+#: build/security.js:1 src/security/components/ReportsTab.js
+#, php-format
+msgid "%d report is allowed by the current policy and was marked as processed."
+msgid_plural "%d reports are allowed by the current policy and were marked as processed."
+msgstr[0] "Nykyinen käytäntö sallii %d raportin, ja se merkittiin käsitellyksi."
+msgstr[1] "Nykyinen käytäntö sallii %d raporttia, ja ne merkittiin käsitellyiksi."
+
+#. translators: %d: number of reports
+#: build/security.js:1 src/security/components/ReportsTab.js
+#, php-format
+msgid "%d other report is now allowed by the policy and was marked as processed."
+msgid_plural "%d other reports are now allowed by the policy and were marked as processed."
+msgstr[0] "Käytäntö sallii nyt myös %d muun raportin, ja se merkittiin käsitellyksi."
+msgstr[1] "Käytäntö sallii nyt myös %d muuta raporttia, ja ne merkittiin käsitellyiksi."
+
+#. Plugin URI of the plugin
+#: jcore-turva.php
+msgid "https://github.com/JCO-Digital/jcore-turva"
+msgstr "https://github.com/JCO-Digital/jcore-turva"
+
+#. Author of the plugin
+#: jcore-turva.php
+msgid "J&Co Digital Oy"
+msgstr "J&Co Digital Oy"

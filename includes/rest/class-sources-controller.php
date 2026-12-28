@@ -10,6 +10,7 @@ namespace Jcore\Turva\Rest;
 use Jcore\Turva\Compat;
 use Jcore\Turva\Csp;
 use Jcore\Turva\Database;
+use Jcore\Turva\Permissions;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -172,14 +173,34 @@ final class Sources_Controller extends Controller {
 	public function create_item( $request ): \WP_REST_Response|\WP_Error {
 		global $wpdb;
 
+		$header_type = $request->get_param( 'header_type' );
+		$directive   = $request->get_param( 'directive' );
+		$source      = $this->normalize_source( $header_type, $request->get_param( 'source' ) );
+		$enabled     = (int) $request->get_param( 'enabled' );
+
+		if ( is_wp_error( $source ) ) {
+			return $source;
+		}
+
+		if ( 'permissions' === $header_type ) {
+			$directive = Permissions::normalize_directive( $directive );
+			if ( '' === $directive ) {
+				return new \WP_Error(
+					'invalid_directive',
+					__( 'Feature names can only contain letters, numbers, hyphens and underscores.', 'jcore-turva' ),
+					array( 'status' => 400 )
+				);
+			}
+		}
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$inserted = $wpdb->insert(
 			Database::table( 'sources' ),
 			array(
-				'header_type' => $request->get_param( 'header_type' ),
-				'directive'   => $request->get_param( 'directive' ),
-				'source'      => $request->get_param( 'source' ),
-				'enabled'     => (int) $request->get_param( 'enabled' ),
+				'header_type' => $header_type,
+				'directive'   => $directive,
+				'source'      => $source,
+				'enabled'     => $enabled,
 			),
 			array( '%s', '%s', '%s', '%d' )
 		);
@@ -191,6 +212,20 @@ final class Sources_Controller extends Controller {
 		$row = $this->get_source( (int) $wpdb->insert_id );
 		if ( ! $row ) {
 			return new \WP_Error( 'db_insert_failed', 'Could not read the created source.', array( 'status' => 500 ) );
+		}
+
+		// Allowing an origin unblocks the feature, so drop the empty source that denied it.
+		if ( 'permissions' === $header_type && '' !== $source && $enabled ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->delete(
+				Database::table( 'sources' ),
+				array(
+					'header_type' => $header_type,
+					'directive'   => $directive,
+					'source'      => '',
+				),
+				array( '%s', '%s', '%s' )
+			);
 		}
 
 		Csp::flush_policy_cache();
@@ -219,6 +254,18 @@ final class Sources_Controller extends Controller {
 
 		if ( empty( $data ) ) {
 			return new \WP_Error( 'no_data', 'No updatable fields provided.', array( 'status' => 400 ) );
+		}
+
+		$row = $this->get_source( $id );
+		if ( ! $row ) {
+			return new \WP_Error( 'not_found', 'Source not found.', array( 'status' => 404 ) );
+		}
+
+		if ( isset( $data['source'] ) ) {
+			$data['source'] = $this->normalize_source( $row->header_type, $data['source'] );
+			if ( is_wp_error( $data['source'] ) ) {
+				return $data['source'];
+			}
 		}
 
 		$formats = array_map( static fn( $key ) => 'enabled' === $key ? '%d' : '%s', array_keys( $data ) );
@@ -328,6 +375,17 @@ final class Sources_Controller extends Controller {
 			$directive = strtolower( sanitize_text_field( $item['directive'] ) );
 			$source    = sanitize_text_field( $item['source'] );
 
+			if ( 'permissions' === $header_type ) {
+				if ( '' === Permissions::normalize_directive( $directive ) ) {
+					$skipped[ $directive ] = true;
+					continue;
+				}
+
+				// Leaving out an unusable source must not re-allow the feature, so
+				// an empty one is kept when nothing else is left.
+				$source = implode( ' ', Permissions::parse_source( $source )['valid'] );
+			}
+
 			// Generated policies often carry report-uri, report-to, sandbox and
 			// the like, which Turva either adds itself or doesn't manage.
 			if ( 'csp' === $header_type && ! in_array( $directive, Csp::DIRECTIVES, true ) ) {
@@ -336,6 +394,13 @@ final class Sources_Controller extends Controller {
 			}
 
 			$sources[ $directive ][] = $source;
+		}
+
+		if ( 'permissions' === $header_type ) {
+			foreach ( $sources as $directive => $directive_sources ) {
+				$allowed               = array_filter( $directive_sources, static fn( $source ) => '' !== $source );
+				$sources[ $directive ] = array_unique( empty( $allowed ) ? array( '' ) : $allowed );
+			}
 		}
 
 		// With multi-domain support on, regional Google variants are added at
@@ -452,6 +517,41 @@ final class Sources_Controller extends Controller {
 	}
 
 	/**
+	 * Normalizes a source value for the header it belongs to, or rejects it.
+	 *
+	 * @param string $header_type Header type.
+	 * @param string $source      Source value. Empty denies the feature.
+	 *
+	 * @return string|\WP_Error
+	 */
+	private function normalize_source( string $header_type, string $source ): string|\WP_Error {
+		if ( 'permissions' !== $header_type || '' === $source ) {
+			return $source;
+		}
+
+		$parsed = Permissions::parse_source( $source );
+
+		if ( ! empty( $parsed['invalid'] ) ) {
+			return new \WP_Error(
+				'invalid_source',
+				__( 'Use *, self or a full origin such as "https://example.com".', 'jcore-turva' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		// Saved next to other sources, an empty one would silently do nothing.
+		if ( empty( $parsed['valid'] ) ) {
+			return new \WP_Error(
+				'empty_source',
+				__( 'To deny this feature everywhere, use "Block feature" instead.', 'jcore-turva' ),
+				array( 'status' => 400 )
+			);
+		}
+
+		return implode( ' ', $parsed['valid'] );
+	}
+
+	/**
 	 * Reads one source row.
 	 *
 	 * @param int $id Row ID.
@@ -493,7 +593,7 @@ final class Sources_Controller extends Controller {
 	 * @return array<string, mixed>
 	 */
 	private function source_args( bool $require_all ): array {
-		return array(
+		$args = array(
 			'header_type' => array(
 				'type'              => 'string',
 				'enum'              => array( 'csp', 'permissions' ),
@@ -511,9 +611,16 @@ final class Sources_Controller extends Controller {
 				'sanitize_callback' => 'sanitize_text_field',
 			),
 			'enabled'     => array(
-				'type'    => 'boolean',
-				'default' => true,
+				'type' => 'boolean',
 			),
 		);
+
+		// Only on create: a default on update would re-enable a disabled source
+		// whenever its value is edited.
+		if ( $require_all ) {
+			$args['enabled']['default'] = true;
+		}
+
+		return $args;
 	}
 }

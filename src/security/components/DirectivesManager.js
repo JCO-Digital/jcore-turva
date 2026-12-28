@@ -14,6 +14,16 @@ export default function DirectivesManager( {
 } ) {
 	const [ sources, setSources ] = useState( null );
 	const [ error, setError ] = useState( null );
+	// { directive, message } of the last source that could not be saved.
+	const [ saveError, setSaveError ] = useState( null );
+
+	const reportSaveError = ( directive, e ) =>
+		setSaveError( {
+			directive,
+			message:
+				e?.message ||
+				__( 'Failed to add source. Please try again.', 'jcore-turva' ),
+		} );
 
 	useEffect( () => {
 		apiFetch( {
@@ -43,6 +53,7 @@ export default function DirectivesManager( {
 	const usedDirectives = Object.keys( grouped );
 
 	const handleAddSource = async ( directive, value ) => {
+		setSaveError( null );
 		try {
 			const newSource = await apiFetch( {
 				path: '/jcore-turva/v1/sources',
@@ -54,9 +65,20 @@ export default function DirectivesManager( {
 					enabled: true,
 				},
 			} );
-			setSources( ( prev ) => [ ...prev, newSource ] );
-		} catch {
-			// Source card will simply not appear; user can retry.
+			setSources( ( prev ) => [
+				// The server drops the empty "denied" source once an origin is allowed.
+				...prev.filter(
+					( s ) =>
+						headerType !== 'permissions' ||
+						s.directive !== directive ||
+						s.source !== ''
+				),
+				newSource,
+			] );
+			return true;
+		} catch ( e ) {
+			reportSaveError( directive, e );
+			return false;
 		}
 	};
 
@@ -82,17 +104,25 @@ export default function DirectivesManager( {
 	};
 
 	const handleEditSource = async ( id, value ) => {
-		const previous = sources.find( ( s ) => s.id === id )?.source;
+		const { source: previous, directive } = sources.find(
+			( s ) => s.id === id
+		);
+		setSaveError( null );
 		setSources( ( prev ) =>
 			prev.map( ( s ) => ( s.id === id ? { ...s, source: value } : s ) )
 		);
 		try {
-			await apiFetch( {
+			const updated = await apiFetch( {
 				path: `/jcore-turva/v1/sources/${ id }`,
 				method: 'PUT',
 				data: { source: value },
 			} );
-		} catch {
+			// The server may have normalized the value.
+			setSources( ( prev ) =>
+				prev.map( ( s ) => ( s.id === id ? updated : s ) )
+			);
+		} catch ( e ) {
+			reportSaveError( directive, e );
 			setSources( ( prev ) =>
 				prev.map( ( s ) =>
 					s.id === id ? { ...s, source: previous } : s
@@ -134,10 +164,48 @@ export default function DirectivesManager( {
 		}
 	};
 
+	const handleBlockDirective = async ( directive ) => {
+		const toDelete = sources.filter( ( s ) => s.directive === directive );
+		setSaveError( null );
+		try {
+			// An empty source renders as `feature=()`. Create it before removing the
+			// others so the directive never drops out of the header.
+			const blocked = await apiFetch( {
+				path: '/jcore-turva/v1/sources',
+				method: 'POST',
+				data: {
+					header_type: headerType,
+					directive,
+					source: '',
+					enabled: true,
+				},
+			} );
+			setSources( ( prev ) => [ ...prev, blocked ] );
+
+			const ids = toDelete.map( ( s ) => s.id );
+			await apiFetch( {
+				path: '/jcore-turva/v1/sources',
+				method: 'DELETE',
+				data: { ids },
+			} );
+			setSources( ( prev ) =>
+				prev.filter( ( s ) => ! ids.includes( s.id ) )
+			);
+		} catch ( e ) {
+			reportSaveError( directive, e );
+		}
+	};
+
 	const handleAddDirective = async ( directive ) => {
 		// Flag directives use a placeholder source value; the PHP builder ignores it.
 		if ( FLAG_DIRECTIVES.includes( directive ) ) {
 			await handleAddSource( directive, '1' );
+			return;
+		}
+
+		// Permissions-Policy has no fallback directive and takes `self` unquoted.
+		if ( headerType === 'permissions' ) {
+			await handleAddSource( directive, 'self' );
 			return;
 		}
 
@@ -189,14 +257,29 @@ export default function DirectivesManager( {
 						directive={ directive }
 						sources={ directiveSources }
 						sourcePlaceholder={ sourcePlaceholder }
+						error={
+							saveError?.directive === directive
+								? saveError.message
+								: null
+						}
 						showMatchType={ headerType === 'csp' }
 						onAddSource={ handleAddSource }
 						onToggleSource={ handleToggleSource }
 						onEditSource={ handleEditSource }
 						onDeleteSource={ handleDeleteSource }
 						onDeleteDirective={ handleDeleteDirective }
+						onBlockDirective={
+							headerType === 'permissions'
+								? handleBlockDirective
+								: undefined
+						}
 					/>
 				)
+			) }
+			{ saveError && ! grouped[ saveError.directive ] && (
+				<p className="jcore-turva__error" role="alert">
+					{ saveError.message }
+				</p>
 			) }
 			<AddDirectivePanel
 				availableDirectives={ availableDirectives }
