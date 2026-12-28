@@ -10,6 +10,7 @@ namespace Jcore\Turva\Rest;
 use Jcore\Turva\Compat;
 use Jcore\Turva\Csp;
 use Jcore\Turva\Database;
+use Jcore\Turva\Permissions;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -172,14 +173,19 @@ final class Sources_Controller extends Controller {
 	public function create_item( $request ): \WP_REST_Response|\WP_Error {
 		global $wpdb;
 
+		$header_type = $request->get_param( 'header_type' );
+		$directive   = $request->get_param( 'directive' );
+		$source      = $this->normalize_source( $header_type, $request->get_param( 'source' ) );
+		$enabled     = (int) $request->get_param( 'enabled' );
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$inserted = $wpdb->insert(
 			Database::table( 'sources' ),
 			array(
-				'header_type' => $request->get_param( 'header_type' ),
-				'directive'   => $request->get_param( 'directive' ),
-				'source'      => $request->get_param( 'source' ),
-				'enabled'     => (int) $request->get_param( 'enabled' ),
+				'header_type' => $header_type,
+				'directive'   => $directive,
+				'source'      => $source,
+				'enabled'     => $enabled,
 			),
 			array( '%s', '%s', '%s', '%d' )
 		);
@@ -191,6 +197,20 @@ final class Sources_Controller extends Controller {
 		$row = $this->get_source( (int) $wpdb->insert_id );
 		if ( ! $row ) {
 			return new \WP_Error( 'db_insert_failed', 'Could not read the created source.', array( 'status' => 500 ) );
+		}
+
+		// Allowing an origin unblocks the feature, so drop the empty source that denied it.
+		if ( 'permissions' === $header_type && '' !== $source && $enabled ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->delete(
+				Database::table( 'sources' ),
+				array(
+					'header_type' => $header_type,
+					'directive'   => $directive,
+					'source'      => '',
+				),
+				array( '%s', '%s', '%s' )
+			);
 		}
 
 		Csp::flush_policy_cache();
@@ -219,6 +239,15 @@ final class Sources_Controller extends Controller {
 
 		if ( empty( $data ) ) {
 			return new \WP_Error( 'no_data', 'No updatable fields provided.', array( 'status' => 400 ) );
+		}
+
+		$row = $this->get_source( $id );
+		if ( ! $row ) {
+			return new \WP_Error( 'not_found', 'Source not found.', array( 'status' => 404 ) );
+		}
+
+		if ( isset( $data['source'] ) ) {
+			$data['source'] = $this->normalize_source( $row->header_type, $data['source'] );
 		}
 
 		$formats = array_map( static fn( $key ) => 'enabled' === $key ? '%d' : '%s', array_keys( $data ) );
@@ -326,7 +355,7 @@ final class Sources_Controller extends Controller {
 
 		foreach ( $directives as $item ) {
 			$directive = strtolower( sanitize_text_field( $item['directive'] ) );
-			$source    = sanitize_text_field( $item['source'] );
+			$source    = $this->normalize_source( $header_type, sanitize_text_field( $item['source'] ) );
 
 			// Generated policies often carry report-uri, report-to, sandbox and
 			// the like, which Turva either adds itself or doesn't manage.
@@ -449,6 +478,16 @@ final class Sources_Controller extends Controller {
 				'directives' => Compat::get_jcore2_directives( $request->get_param( 'header_type' ) ),
 			)
 		);
+	}
+
+	/**
+	 * Normalizes a source value for the header it belongs to.
+	 *
+	 * @param string $header_type Header type.
+	 * @param string $source      Source value.
+	 */
+	private function normalize_source( string $header_type, string $source ): string {
+		return 'permissions' === $header_type ? Permissions::normalize_source( $source ) : $source;
 	}
 
 	/**

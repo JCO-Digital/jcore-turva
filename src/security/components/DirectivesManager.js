@@ -87,11 +87,15 @@ export default function DirectivesManager( {
 			prev.map( ( s ) => ( s.id === id ? { ...s, source: value } : s ) )
 		);
 		try {
-			await apiFetch( {
+			const updated = await apiFetch( {
 				path: `/jcore-turva/v1/sources/${ id }`,
 				method: 'PUT',
 				data: { source: value },
 			} );
+			// The server may have normalized the value.
+			setSources( ( prev ) =>
+				prev.map( ( s ) => ( s.id === id ? updated : s ) )
+			);
 		} catch {
 			setSources( ( prev ) =>
 				prev.map( ( s ) =>
@@ -138,6 +142,12 @@ export default function DirectivesManager( {
 		// Flag directives use a placeholder source value; the PHP builder ignores it.
 		if ( FLAG_DIRECTIVES.includes( directive ) ) {
 			await handleAddSource( directive, '1' );
+			return;
+		}
+
+		// Permissions-Policy has no fallback directive and takes `self` unquoted.
+		if ( headerType === 'permissions' ) {
+			await handleAddSource( directive, 'self' );
 			return;
 		}
 
